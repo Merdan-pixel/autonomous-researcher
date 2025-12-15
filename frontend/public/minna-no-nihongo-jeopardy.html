@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minna no Nihongo L1-7 Jeopardy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Poppins:wght@400;600;800&display=swap');
+        
+        body { font-family: 'Poppins', 'Noto Sans JP', sans-serif; background: #f0f0f0; }
+        
+        /* Slide Container Defaults */
+        .slide {
+            width: 297mm; /* A4 Landscape */
+            height: 210mm;
+            margin: 0 auto;
+            background: white;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            page-break-after: always;
+            border: 1px solid #ddd; /* Visible in browser */
+        }
+
+        /* Print Specifics to force PDF look */
+        @media print {
+            body { background: white; margin: 0; padding: 0; }
+            .slide { 
+                border: none; 
+                width: 100vw; 
+                height: 100vh;
+                margin: 0;
+                page-break-after: always;
+            }
+            .no-print { display: none !important; }
+            /* Force background colors */
+            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+        }
+
+        .category-header { font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; }
+        .points-badge { background: #E11D48; color: white; padding: 10px 30px; border-radius: 50px; font-weight: bold; font-size: 1.5rem; margin-bottom: 2rem; }
+        .jp-text { font-family: 'Noto Sans JP', sans-serif; }
+    </style>
+</head>
+<body>
+
+    <!-- Instructions (Hidden in Print) -->
+    <div class="no-print bg-blue-900 text-white p-4 text-center sticky top-0 z-50 shadow-lg">
+        <h1 class="text-xl font-bold">🖨️ READY TO EXPORT</h1>
+        <p>Press <span class="bg-white text-blue-900 px-2 rounded font-mono">CTRL + P</span> (or CMD + P) and select <b>"Save as PDF"</b>.</p>
+        <p class="text-sm opacity-80">Layout is pre-set to Landscape 16:9 ratio.</p>
+    </div>
+
+    <!-- SLIDE 1: TITLE -->
+    <div class="slide bg-slate-900 text-white">
+        <div class="text-center">
+            <h2 class="text-3xl text-yellow-400 mb-4 tracking-widest uppercase">Japanese Review Game</h2>
+            <h1 class="text-8xl font-black mb-6">日本語クイズ</h1>
+            <div class="w-32 h-2 bg-red-600 mx-auto mb-8"></div>
+            <p class="text-2xl font-light">Minna no Nihongo • Lessons 1–7</p>
+        </div>
+    </div>
+
+    <!-- SLIDE 2: GAME BOARD -->
+    <div class="slide bg-white">
+        <h2 class="text-3xl font-bold text-slate-800 mb-8 w-full text-center border-b-4 border-red-600 pb-4">GAME BOARD</h2>
+        <div class="grid grid-cols-9 gap-2 w-[95%] h-[80%] text-center">
+            <!-- Headers -->
+            <div class="bg-slate-800 text-white p-2 flex items-center justify-center text-xs font-bold uppercase">Nouns</div>
+            <div class="bg-slate-800 text-white p-2 flex items-center justify-center text-xs font-bold uppercase">Places</div>
+            <div class="bg-slate-800 text-white p-2 flex items-center justify-center text-xs font-bold uppercase">Adj/Desc</div>
+            <div class="bg-slate-800 text-white p-2 flex items-center justify-center text-xs font-bold uppercase">Numbers</div>
+            <div class="bg-slate-800 text-white p-2 flex items-center justify-center text-xs font-bold uppercase">People</div>
+            <div class="bg-slate-800 text-white p-2 flex items-center justify-center text-xs font-bold uppercase">Verbs</div>
+            <div class="bg-slate-800 text-white p-2 flex items-center justify-center text-xs font-bold uppercase">Everyday</div>
+            <div class="bg-slate-800 text-white p-2 flex items-center justify-center text-xs font-bold uppercase">Days</div>
+            <div class="bg-slate-800 text-white p-2 flex items-center justify-center text-xs font-bold uppercase">Time</div>
+
+            <!-- Points Grid (Visual Only) -->
+            <script>
+                // Visual generation of the grid for the main slide
+                for(let row=1; row<=5; row++) {
+                    for(let col=1; col<=9; col++) {
+                        document.write(`<div class="bg-blue-100 text-blue-800 font-bold text-xl flex items-center justify-center border-2 border-white">${row * 100}</div>`);
+                    }
+                }
+            </script>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT TO GENERATE Q&A SLIDES -->
+    <script>
+        const categories = [
+            {
+                name: "NOUNS",
+                q: [
+                    { p: 100, t: "En→Jp", q: "Book", a: "ほん (Hon) [本]" },
+                    { p: 200, t: "Jp→En", q: "かぎ (Kagi)", a: "Key" },
+                    { p: 300, t: "En→Jp", q: "Umbrella", a: "かさ (Kasa) [傘]" },
+                    { p: 400, t: "Jp→En", q: "てちょう (Techou)", a: "Pocket Notebook / Planner" },
+                    { p: 500, t: "En→Jp", q: "Business Card", a: "めいし (Meishi) [名刺]" }
+                ]
+            },
+            {
+                name: "PLACES",
+                q: [
+                    { p: 100, t: "En→Jp", q: "Toilet", a: "おてあらい (Otearai) [お手洗い]" },
+                    { p: 200, t: "Jp→En", q: "きょうしつ (Kyoushitsu)", a: "Classroom" },
+                    { p: 300, t: "En→Jp", q: "Supermarket", a: "スーパー (Suupaa)" },
+                    { p: 400, t: "Jp→En", q: "うけつけ (Uketsuke)", a: "Reception Desk" },
+                    { p: 500, t: "En→Jp", q: "Post Office", a: "ゆうびんきょく (Yuubinkyoku)" }
+                ]
+            },
+            {
+                name: "ADJECTIVES (DESCRIPTORS)",
+                q: [
+                    { p: 100, t: "En→Jp", q: "This ~ (+Noun)", a: "この (Kono)" },
+                    { p: 200, t: "Jp→En", q: "その (Sono)", a: "That ~ (near you)" },
+                    { p: 300, t: "En→Jp", q: "That ~ (over there)", a: "あの (Ano)" },
+                    { p: 400, t: "Jp→En", q: "すてき [な] (Suteki)", a: "Lovely / Nice" },
+                    { p: 500, t: "En→Jp", q: "Which ~ (+Noun)", a: "どの (Dono)" }
+                ]
+            },
+            {
+                name: "NUMBERS",
+                q: [
+                    { p: 100, t: "Jp→En", q: "よん / し (Yon/Shi)", a: "4 (Four)" },
+                    { p: 200, t: "En→Jp", q: "Zero", a: "ゼロ (Zero) / れい (Rei)" },
+                    { p: 300, t: "Jp→En", q: "さんびゃく (Sanbyaku)", a: "300" },
+                    { p: 400, t: "En→Jp", q: "8,000", a: "はっせん (Hassen)" },
+                    { p: 500, t: "En→Jp", q: "10,000", a: "いちまん (Ichiman) [一万]" }
+                ]
+            },
+            {
+                name: "RELATIVES (PEOPLE)",
+                q: [
+                    { p: 100, t: "En→Jp", q: "I / Me", a: "わたし (Watashi) [私]" },
+                    { p: 200, t: "Jp→En", q: "せんせい (Sensei)", a: "Teacher" },
+                    { p: 300, t: "En→Jp", q: "Student", a: "がくせい (Gakusei) [学生]" },
+                    { p: 400, t: "Jp→En", q: "だれ (Dare)", a: "Who" },
+                    { p: 500, t: "En→Jp", q: "Friend", a: "ともだち (Tomodachi) [友達]" }
+                ]
+            },
+            {
+                name: "VERBS",
+                q: [
+                    { p: 100, t: "En→Jp", q: "To eat", a: "たべます (Tabemasu) [食べます]" },
+                    { p: 200, t: "Jp→En", q: "のみます (Nomimasu)", a: "To drink" },
+                    { p: 300, t: "En→Jp", q: "To go", a: "いきます (Ikimasu) [行きます]" },
+                    { p: 400, t: "Jp→En", q: "ねます (Nemasu)", a: "To sleep" },
+                    { p: 500, t: "En→Jp", q: "To give", a: "あげます (Agemasu)" }
+                ]
+            },
+            {
+                name: "EVERYDAY JAPANESE",
+                q: [
+                    { p: 100, t: "Jp→En", q: "はい (Hai)", a: "Yes" },
+                    { p: 200, t: "En→Jp", q: "Excuse me", a: "すみません (Sumimasen)" },
+                    { p: 300, t: "Jp→En", q: "おねがいします (Onegaishimasu)", a: "Please" },
+                    { p: 400, t: "En→Jp", q: "Nice to meet you (Start)", a: "はじめまして (Hajimemashite)" },
+                    { p: 500, t: "Jp→En", q: "いただきます (Itadakimasu)", a: "Thank you for the meal (Before eating)" }
+                ]
+            },
+            {
+                name: "DAYS OF WEEK",
+                q: [
+                    { p: 100, t: "En→Jp", q: "Sunday", a: "にちようび (Nichiyoubi) [日曜日]" },
+                    { p: 200, t: "Jp→En", q: "すいようび (Suiyoubi)", a: "Wednesday" },
+                    { p: 300, t: "En→Jp", q: "Friday", a: "きんようび (Kinyoubi) [金曜日]" },
+                    { p: 400, t: "Jp→En", q: "なんようび (Nanyoubi)", a: "What day of the week?" },
+                    { p: 500, t: "En→Jp", q: "When", a: "いつ (Itsu)" }
+                ]
+            },
+            {
+                name: "TIME",
+                q: [
+                    { p: 100, t: "En→Jp", q: "Now", a: "いま (Ima) [今]" },
+                    { p: 200, t: "Jp→En", q: "ごご (Gogo)", a: "P.M. / Afternoon" },
+                    { p: 300, t: "En→Jp", q: "1:00", a: "いちじ (Ichiji) [一時]" },
+                    { p: 400, t: "Jp→En", q: "よじ (Yoji)", a: "4:00" },
+                    { p: 500, t: "En→Jp", q: "9:30", a: "くじ はん (Kuji Han) [九時半]" }
+                ]
+            }
+        ];
+
+        const container = document.body;
+
+        categories.forEach(cat => {
+            cat.q.forEach(quest => {
+                // QUESTION SLIDE
+                const qSlide = document.createElement('div');
+                qSlide.className = "slide";
+                qSlide.innerHTML = `
+                    <div class="points-badge">${quest.p}</div>
+                    <h3 class="category-header text-slate-400 mb-8">${cat.name}</h3>
+                    <h1 class="text-6xl font-bold text-center text-slate-800 leading-tight max-w-[80%] jp-text">
+                        ${quest.q}
+                    </h1>
+                    <div class="absolute bottom-10 right-10 text-slate-300 font-bold text-lg uppercase tracking-widest">
+                        ${quest.t === 'En→Jp' ? 'Translate to Japanese' : 'Translate to English'}
+                    </div>
+                `;
+                container.appendChild(qSlide);
+
+                // ANSWER SLIDE
+                const aSlide = document.createElement('div');
+                aSlide.className = "slide bg-slate-900";
+                aSlide.innerHTML = `
+                     <div class="points-badge bg-yellow-400 text-slate-900">${quest.p}</div>
+                     <h3 class="category-header text-slate-500 mb-8">${cat.name}</h3>
+                     <h1 class="text-7xl font-bold text-center text-white leading-tight max-w-[80%] jp-text mb-6">
+                        ${quest.a.split('(')[0]}
+                    </h1>
+                    <p class="text-2xl text-yellow-400 font-light font-mono">
+                        ${quest.a.includes('(') ? quest.a.substring(quest.a.indexOf('(')) : ''}
+                    </p>
+                    <div class="absolute bottom-10 right-10 text-slate-600 font-bold text-lg uppercase tracking-widest">
+                        Correct Answer
+                    </div>
+                `;
+                container.appendChild(aSlide);
+            });
+        });
+    </script>
+</body>
+</html>
